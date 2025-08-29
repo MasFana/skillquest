@@ -6,11 +6,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 
-// Mock completion data
+// Data penyelesaian contoh
 const mockCompletion = {
   quest: {
     id: "quest_2",
-    title: "Build Your First Interactive Website",
+    title: "Bangun Website Interaktif Pertama Anda",
     icon: "🛠️",
     xpReward: 150,
   },
@@ -21,10 +21,10 @@ const mockCompletion = {
     newXP: 750,
     xpToNext: 1000,
   },
-  badges: [{ id: "badge_1", name: "First Steps", icon: "🌟", description: "Complete your first quest" }],
+  badges: [{ id: "badge_1", name: "Langkah Pertama", icon: "🌟", description: "Selesaikan quest pertama Anda" }],
   nextQuest: {
     id: "quest_3",
-    title: "Learn React Fundamentals",
+    title: "Pelajari Dasar-dasar React",
     icon: "📚",
   },
 }
@@ -34,7 +34,7 @@ export default function QuestCompletePage() {
   const [showDetails, setShowDetails] = useState(false)
 
   useEffect(() => {
-    // Celebration animation sequence
+    // Urutan animasi perayaan
     setTimeout(() => setShowCelebration(true), 500)
     setTimeout(() => setShowDetails(true), 2000)
   }, [])
@@ -43,7 +43,7 @@ export default function QuestCompletePage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Navigation */}
+      {/* Navigasi */}
       <nav className="border-b border-border bg-card/50 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center space-x-2">
@@ -52,22 +52,22 @@ export default function QuestCompletePage() {
             </div>
             <span className="text-xl font-bold text-foreground">SKILLQUEST</span>
           </Link>
-          <Badge variant="secondary">Quest Complete!</Badge>
+          <Badge variant="secondary">Quest Selesai!</Badge>
         </div>
       </nav>
 
       <div className="container mx-auto px-4 py-8 max-w-4xl">
-        {/* Celebration Header */}
+        {/* Header Perayaan */}
         <div className="text-center mb-12">
           {showCelebration && (
             <div className="animate-in zoom-in-50 duration-1000">
               <div className="text-8xl mb-6 animate-bounce">{mockCompletion.quest.icon}</div>
-              <h1 className="text-5xl font-bold mb-4 animate-text-glow">Quest Complete!</h1>
+              <h1 className="text-5xl font-bold mb-4 animate-text-glow">Quest Selesai!</h1>
               <p className="text-2xl text-muted-foreground mb-6">
-                You've successfully completed "{mockCompletion.quest.title}"
+                Anda telah berhasil menyelesaikan "{mockCompletion.quest.title}"
               </p>
 
-              {/* XP Reward */}
+              {/* Hadiah XP */}
               <div className="inline-flex items-center space-x-2 bg-primary/20 px-6 py-3 rounded-full">
                 <span className="text-3xl">⭐</span>
                 <span className="text-2xl font-bold text-primary">+{mockCompletion.quest.xpReward} XP</span>
@@ -76,19 +76,19 @@ export default function QuestCompletePage() {
           )}
         </div>
 
-        {/* Rewards and Progress */}
+        {/* Hadiah dan Progress */}
         {showDetails && (
           <div className="space-y-8 animate-in fade-in-0 slide-in-from-bottom-5 duration-700">
-            {/* Level Progress */}
+            {/* Progress Level */}
             <Card className="border-primary/20 animate-glow">
               <CardHeader>
-                <CardTitle className="text-2xl text-center">{leveledUp ? "🎉 Level Up!" : "Progress Update"}</CardTitle>
+                <CardTitle className="text-2xl text-center">{leveledUp ? "🎉 Naik Level!" : "Pembaruan Progress"}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="text-center space-y-4">
                   {leveledUp ? (
                     <div>
-                      <p className="text-lg text-muted-foreground mb-4">Congratulations! You've reached a new level!</p>
+                      <p className="text-lg text-muted-foreground mb-4">Selamat! Anda telah mencapai level baru!</p>
                       <div className="flex items-center justify-center space-x-4 text-3xl font-bold">
                         <span>Level {mockCompletion.user.previousLevel}</span>
                         <span className="text-primary">→</span>
@@ -97,7 +97,7 @@ export default function QuestCompletePage() {
                     </div>
                   ) : (
                     <div>
-                      <p className="text-lg text-muted-foreground mb-4">Current Level Progress</p>
+                      <p className="text-lg text-muted-foreground mb-4">Progress Level Saat Ini</p>
                       <div className="text-3xl font-bold text-primary mb-2">Level {mockCompletion.user.newLevel}</div>
                     </div>
                   )}
@@ -118,12 +118,12 @@ export default function QuestCompletePage() {
               </CardContent>
             </Card>
 
-            {/* Badges Earned */}
+            {/* Badge yang Diperoleh */}
             {mockCompletion.badges.length > 0 && (
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-xl">New Badges Earned!</CardTitle>
-                  <CardDescription>You've unlocked new achievements</CardDescription>
+                  <CardTitle className="text-xl">Badge Baru Diperoleh!</CardTitle>
+                  <CardDescription>Anda telah membuka pencapaian baru</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="grid gap-4">
@@ -141,68 +141,68 @@ export default function QuestCompletePage() {
               </Card>
             )}
 
-            {/* Next Steps */}
+            {/* Langkah Selanjutnya */}
             <div className="grid md:grid-cols-2 gap-6">
               <Card>
                 <CardHeader>
-                  <CardTitle>Continue Your Journey</CardTitle>
-                  <CardDescription>Ready for the next challenge?</CardDescription>
+                  <CardTitle>Lanjutkan Perjalanan Anda</CardTitle>
+                  <CardDescription>Siap untuk tantangan selanjutnya?</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex items-center space-x-3 p-3 border rounded-lg">
                     <div className="text-2xl">{mockCompletion.nextQuest.icon}</div>
                     <div>
                       <p className="font-medium">{mockCompletion.nextQuest.title}</p>
-                      <p className="text-sm text-muted-foreground">Next recommended quest</p>
+                      <p className="text-sm text-muted-foreground">Quest yang direkomendasikan selanjutnya</p>
                     </div>
                   </div>
                   <Link href={`/quests/${mockCompletion.nextQuest.id}`}>
-                    <Button className="w-full animate-glow">Start Next Quest</Button>
+                    <Button className="w-full animate-glow">Mulai Quest Selanjutnya</Button>
                   </Link>
                 </CardContent>
               </Card>
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Explore More</CardTitle>
-                  <CardDescription>Check out your progress and options</CardDescription>
+                  <CardTitle>Jelajahi Lebih Banyak</CardTitle>
+                  <CardDescription>Lihat progress dan opsi Anda</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <Link href="/roadmap">
                     <Button variant="outline" className="w-full bg-transparent">
-                      View Roadmap
+                      Lihat Roadmap
                     </Button>
                   </Link>
                   <Link href="/dashboard">
                     <Button variant="outline" className="w-full bg-transparent">
-                      Go to Dashboard
+                      Pergi ke Dashboard
                     </Button>
                   </Link>
                   <Link href="/profile">
                     <Button variant="outline" className="w-full bg-transparent">
-                      View Profile
+                      Lihat Profil
                     </Button>
                   </Link>
                 </CardContent>
               </Card>
             </div>
 
-            {/* Share Achievement */}
+            {/* Bagikan Pencapaian */}
             <Card className="border-accent/20">
               <CardHeader>
-                <CardTitle>Share Your Achievement</CardTitle>
-                <CardDescription>Let others know about your progress!</CardDescription>
+                <CardTitle>Bagikan Pencapaian Anda</CardTitle>
+                <CardDescription>Beri tahu orang lain tentang progress Anda!</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="flex space-x-3">
                   <Button variant="outline" className="bg-transparent">
-                    Share on Twitter
+                    Bagikan di Twitter
                   </Button>
                   <Button variant="outline" className="bg-transparent">
-                    Share on LinkedIn
+                    Bagikan di LinkedIn
                   </Button>
                   <Button variant="outline" className="bg-transparent">
-                    Copy Link
+                    Salin Link
                   </Button>
                 </div>
               </CardContent>

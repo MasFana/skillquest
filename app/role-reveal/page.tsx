@@ -7,13 +7,13 @@ import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import Link from "next/link"
 
-// Mock role data - will be replaced with API call
+// Data role contoh - akan diganti dengan panggilan API
 const mockRole = {
   id: "role_1",
   name: "frontend_developer",
   title: "Frontend Developer",
   description:
-    "Craft beautiful, interactive user experiences using modern web technologies. Master HTML, CSS, JavaScript, and popular frameworks like React or Vue.js.",
+    "Ciptakan pengalaman pengguna yang indah dan interaktif menggunakan teknologi web modern. Kuasai HTML, CSS, JavaScript, dan framework populer seperti React atau Vue.js.",
   icon: "🎨",
   color: "#3B82F6",
   matchPercentage: 87,
@@ -25,7 +25,7 @@ const mockRole = {
     "Lead Frontend Developer",
     "Frontend Architect",
   ],
-  averageSalary: "$75,000 - $120,000",
+  averageSalary: "$75.000 - $120.000",
   jobGrowth: "+13% (2022-2032)",
 }
 
@@ -34,7 +34,7 @@ export default function RoleRevealPage() {
   const [showDetails, setShowDetails] = useState(false)
 
   useEffect(() => {
-    // Dramatic reveal animation
+    // Animasi pengungkapan dramatis
     const timer = setTimeout(() => {
       setIsRevealed(true)
       setTimeout(() => setShowDetails(true), 1000)
@@ -45,7 +45,7 @@ export default function RoleRevealPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Navigation */}
+      {/* Navigasi */}
       <nav className="border-b border-border bg-card/50 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center space-x-2">
@@ -54,54 +54,54 @@ export default function RoleRevealPage() {
             </div>
             <span className="text-xl font-bold text-foreground">SKILLQUEST</span>
           </Link>
-          <Badge variant="secondary">Quest Complete</Badge>
+          <Badge variant="secondary">Quest Selesai</Badge>
         </div>
       </nav>
 
       <div className="container mx-auto px-4 py-8 max-w-4xl">
-        {/* Reveal Animation */}
+        {/* Animasi Pengungkapan */}
         {!isRevealed && (
           <div className="text-center py-20">
             <div className="animate-spin w-16 h-16 border-4 border-primary border-t-transparent rounded-full mx-auto mb-6"></div>
-            <h2 className="text-2xl font-bold mb-2">Analyzing Your Responses...</h2>
-            <p className="text-muted-foreground">Discovering your perfect tech career match</p>
+            <h2 className="text-2xl font-bold mb-2">Menganalisis Jawaban Anda...</h2>
+            <p className="text-muted-foreground">Menemukan kecocokan karir teknologi yang sempurna untuk Anda</p>
           </div>
         )}
 
-        {/* Role Reveal */}
+        {/* Pengungkapan Role */}
         {isRevealed && (
           <div className="space-y-8 animate-in fade-in-0 slide-in-from-bottom-5 duration-1000">
             {/* Header */}
             <div className="text-center">
-              <h1 className="text-5xl font-bold mb-4">Your Quest Reveals...</h1>
+              <h1 className="text-5xl font-bold mb-4">Quest Anda Mengungkapkan...</h1>
               <div className="text-8xl mb-6 animate-float">{mockRole.icon}</div>
               <h2 className="text-4xl font-bold text-primary mb-2 animate-text-glow">{mockRole.title}</h2>
               <div className="flex items-center justify-center space-x-4 mb-6">
                 <Badge variant="secondary" className="text-lg px-4 py-2">
-                  {mockRole.matchPercentage}% Match
+                  {mockRole.matchPercentage}% Kecocokan
                 </Badge>
                 <Progress value={mockRole.matchPercentage} className="w-32 h-3" />
               </div>
             </div>
 
-            {/* Role Description */}
+            {/* Deskripsi Role */}
             <Card className="border-primary/20 animate-glow">
               <CardHeader>
-                <CardTitle className="text-2xl">Your Calling</CardTitle>
+                <CardTitle className="text-2xl">Panggilan Anda</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-lg text-muted-foreground text-pretty">{mockRole.description}</p>
               </CardContent>
             </Card>
 
-            {/* Details */}
+            {/* Detail */}
             {showDetails && (
               <div className="grid md:grid-cols-2 gap-6 animate-in fade-in-0 slide-in-from-bottom-3 duration-700">
-                {/* Key Skills */}
+                {/* Keterampilan Utama */}
                 <Card>
                   <CardHeader>
-                    <CardTitle>Key Skills to Master</CardTitle>
-                    <CardDescription>Essential technologies and concepts for this role</CardDescription>
+                    <CardTitle>Keterampilan Utama untuk Dikuasai</CardTitle>
+                    <CardDescription>Teknologi dan konsep esensial untuk peran ini</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <div className="flex flex-wrap gap-2">
@@ -114,11 +114,11 @@ export default function RoleRevealPage() {
                   </CardContent>
                 </Card>
 
-                {/* Career Path */}
+                {/* Jalur Karir */}
                 <Card>
                   <CardHeader>
-                    <CardTitle>Career Progression</CardTitle>
-                    <CardDescription>Typical advancement path in this field</CardDescription>
+                    <CardTitle>Progresi Karir</CardTitle>
+                    <CardDescription>Jalur perkembangan tipikal di bidang ini</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-3">
@@ -132,37 +132,37 @@ export default function RoleRevealPage() {
                   </CardContent>
                 </Card>
 
-                {/* Market Info */}
+                {/* Informasi Pasar */}
                 <Card>
                   <CardHeader>
-                    <CardTitle>Market Outlook</CardTitle>
-                    <CardDescription>Salary and growth projections</CardDescription>
+                    <CardTitle>Prospek Pasar</CardTitle>
+                    <CardDescription>Proyeksi gaji dan pertumbuhan</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div>
-                      <p className="text-sm text-muted-foreground">Average Salary</p>
+                      <p className="text-sm text-muted-foreground">Gaji Rata-Rata</p>
                       <p className="text-lg font-semibold text-chart-4">{mockRole.averageSalary}</p>
                     </div>
                     <div>
-                      <p className="text-sm text-muted-foreground">Job Growth</p>
+                      <p className="text-sm text-muted-foreground">Pertumbuhan Pekerjaan</p>
                       <p className="text-lg font-semibold text-chart-4">{mockRole.jobGrowth}</p>
                     </div>
                   </CardContent>
                 </Card>
 
-                {/* Next Steps */}
+                {/* Langkah Selanjutnya */}
                 <Card className="border-accent/20">
                   <CardHeader>
-                    <CardTitle>Ready to Begin?</CardTitle>
-                    <CardDescription>Start your learning journey with personalized quests</CardDescription>
+                    <CardTitle>Siap Memulai?</CardTitle>
+                    <CardDescription>Mulai perjalanan belajar Anda dengan quest yang dipersonalisasi</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-3">
                     <Link href="/roadmap">
-                      <Button className="w-full animate-glow">View My Roadmap</Button>
+                      <Button className="w-full animate-glow">Lihat Roadmap Saya</Button>
                     </Link>
                     <Link href="/dashboard">
                       <Button variant="outline" className="w-full bg-transparent">
-                        Go to Dashboard
+                        Pergi ke Dashboard
                       </Button>
                     </Link>
                   </CardContent>

@@ -7,10 +7,9 @@ import { Suspense } from "react"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "SKILLQUEST - Gamified Career Guidance",
+  title: "SKILLQUEST - Panduan Karier Bergamifikasi",
   description:
-    "Discover your ideal tech career path through an RPG-style gamified experience. Level up your skills and unlock your potential.",
-  generator: "v0.app",
+    "Temukan jalur karier teknologi ideal Anda melalui pengalaman bergamifikasi ala RPG. Tingkatkan keterampilan dan buka potensi Anda.",
 }
 
 export default function RootLayout({

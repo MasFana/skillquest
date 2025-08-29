@@ -8,7 +8,7 @@ import Link from "next/link"
 const mockLeaderboard = [
   {
     id: "user_1",
-    name: "Sarah Developer",
+    name: "Prof Stanis",
     level: 8,
     xp: 4250,
     role: "Full-Stack Developer",
@@ -18,7 +18,7 @@ const mockLeaderboard = [
   },
   {
     id: "user_2",
-    name: "Mike Coder",
+    name: "Skylumie Horeg",
     level: 7,
     xp: 3800,
     role: "Backend Developer",
@@ -28,7 +28,7 @@ const mockLeaderboard = [
   },
   {
     id: "user_3",
-    name: "Alex Petualang",
+    name: "Fana si Petani",
     level: 5,
     xp: 1250,
     role: "Frontend Developer",
@@ -39,7 +39,7 @@ const mockLeaderboard = [
   },
   {
     id: "user_4",
-    name: "Lisa Designer",
+    name: "Ouji Jawara",
     level: 6,
     xp: 2100,
     role: "UI/UX Designer",
@@ -49,7 +49,7 @@ const mockLeaderboard = [
   },
   {
     id: "user_5",
-    name: "John Analyst",
+    name: "Rayhan Crypto",
     level: 4,
     xp: 980,
     role: "Data Scientist",
@@ -97,9 +97,8 @@ export default function LeaderboardPage() {
         return (
           <Card
             key={user.id}
-            className={`transition-all hover:scale-[1.02] ${
-              user.isCurrentUser ? "border-primary/40 bg-primary/5" : "border-border"
-            }`}
+            className={`transition-all hover:scale-[1.02] ${user.isCurrentUser ? "border-primary/40 bg-primary/5" : "border-border"
+              }`}
           >
             <CardContent className="p-4">
               <div className="flex items-center space-x-4">

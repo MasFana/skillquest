@@ -14,48 +14,48 @@ import Link from "next/link"
 import { QuestTimer } from "@/components/quests/quest-timer"
 import { ProgressTracker } from "@/components/quests/progress-tracker"
 
-// Mock active quest data
+// Data quest aktif contoh
 const mockActiveQuest = {
   id: "quest_2",
-  title: "Build Your First Interactive Website",
-  description: "Create a responsive portfolio website using HTML, CSS, and vanilla JavaScript.",
+  title: "Bangun Website Interaktif Pertama Anda",
+  description: "Buat website portfolio responsif menggunakan HTML, CSS, dan vanilla JavaScript.",
   type: "project",
   difficulty: "beginner",
   xpReward: 150,
-  timeEstimate: "2-3 weeks",
+  timeEstimate: "2-3 minggu",
   status: "in_progress",
   progress: 65,
   startedAt: "2024-01-15T10:00:00Z",
   objectives: [
-    { id: 1, text: "Set up project structure with HTML, CSS, and JS files", completed: true, xp: 15 },
-    { id: 2, text: "Create responsive navigation menu", completed: true, xp: 20 },
-    { id: 3, text: "Build hero section with personal introduction", completed: true, xp: 20 },
-    { id: 4, text: "Add projects showcase section", completed: false, xp: 25 },
-    { id: 5, text: "Implement contact form with validation", completed: false, xp: 30 },
-    { id: 6, text: "Add smooth scrolling and animations", completed: false, xp: 20 },
-    { id: 7, text: "Test responsiveness across devices", completed: false, xp: 10 },
-    { id: 8, text: "Deploy to GitHub Pages or Netlify", completed: false, xp: 10 },
+    { id: 1, text: "Siapkan struktur proyek dengan file HTML, CSS, dan JS", completed: true, xp: 15 },
+    { id: 2, text: "Buat menu navigasi responsif", completed: true, xp: 20 },
+    { id: 3, text: "Bangun bagian hero dengan perkenalan pribadi", completed: true, xp: 20 },
+    { id: 4, text: "Tambahkan bagian showcase proyek", completed: false, xp: 25 },
+    { id: 5, text: "Implementasikan formulir kontak dengan validasi", completed: false, xp: 30 },
+    { id: 6, text: "Tambahkan smooth scrolling dan animasi", completed: false, xp: 20 },
+    { id: 7, text: "Uji responsivitas di berbagai perangkat", completed: false, xp: 10 },
+    { id: 8, text: "Deploy ke GitHub Pages atau Netlify", completed: false, xp: 10 },
   ],
   activities: [
     {
       id: "activity_1",
-      title: "Project Setup Checklist",
+      title: "Daftar Periksa Setup Proyek",
       type: "checklist",
-      description: "Complete these setup tasks to begin your project",
+      description: "Lengkapi tugas setup ini untuk memulai proyek Anda",
       completed: true,
     },
     {
       id: "activity_2",
-      title: "Code Your Navigation",
+      title: "Kode Navigasi Anda",
       type: "coding",
-      description: "Write HTML and CSS for a responsive navigation menu",
+      description: "Tulis HTML dan CSS untuk menu navigasi responsif",
       completed: true,
     },
     {
       id: "activity_3",
-      title: "Design Your Hero Section",
+      title: "Desain Bagian Hero Anda",
       type: "design",
-      description: "Create an engaging hero section with your personal brand",
+      description: "Buat bagian hero yang menarik dengan brand pribadi Anda",
       completed: false,
     },
   ],
@@ -74,25 +74,25 @@ export default function QuestWorkspacePage() {
   const handleObjectiveToggle = async (objectiveId: number, completed: boolean) => {
     setIsSubmitting(true)
 
-    // TODO: Update objective status in database
-    console.log("[v0] Updating objective:", { objectiveId, completed })
+    // TODO: Perbarui status objective di database
+    console.log("[v0] Memperbarui objective:", { objectiveId, completed })
 
-    // Simulate API call
+    // Simulasi panggilan API
     setTimeout(() => {
       setIsSubmitting(false)
-      // Update local state or refetch data
+      // Perbarui state lokal atau refetch data
     }, 500)
   }
 
   const handleCompleteQuest = async () => {
     setIsSubmitting(true)
 
-    // TODO: Complete quest and award XP
-    console.log("[v0] Completing quest:", mockActiveQuest.id)
+    // TODO: Selesaikan quest dan berikan XP
+    console.log("[v0] Menyelesaikan quest:", mockActiveQuest.id)
 
     setTimeout(() => {
       setIsSubmitting(false)
-      // Redirect to completion celebration
+      // Redirect ke halaman perayaan penyelesaian
       window.location.href = "/quests/complete"
     }, 1000)
   }
@@ -101,7 +101,7 @@ export default function QuestWorkspacePage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Navigation */}
+      {/* Navigasi */}
       <nav className="border-b border-border bg-card/50 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center space-x-2">
@@ -114,7 +114,7 @@ export default function QuestWorkspacePage() {
             <QuestTimer startedAt={mockActiveQuest.startedAt} />
             <Link href="/roadmap">
               <Button variant="outline" size="sm">
-                Back to Roadmap
+                Kembali ke Roadmap
               </Button>
             </Link>
           </div>
@@ -122,7 +122,7 @@ export default function QuestWorkspacePage() {
       </nav>
 
       <div className="container mx-auto px-4 py-8 max-w-7xl">
-        {/* Quest Header */}
+        {/* Header Quest */}
         <div className="mb-8">
           <div className="flex items-start justify-between mb-4">
             <div>
@@ -132,44 +132,44 @@ export default function QuestWorkspacePage() {
             <div className="text-6xl animate-float">🛠️</div>
           </div>
 
-          {/* Progress Overview */}
+          {/* Ringkasan Progress */}
           <div className="grid md:grid-cols-3 gap-6">
             <Card className="border-primary/20">
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium">Quest Progress</CardTitle>
+                <CardTitle className="text-sm font-medium">Progress Quest</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="text-3xl font-bold text-primary mb-2">{mockActiveQuest.progress}%</div>
                 <Progress value={mockActiveQuest.progress} className="h-2 mb-2" />
                 <p className="text-sm text-muted-foreground">
-                  {completedObjectives}/{totalObjectives} objectives complete
+                  {completedObjectives}/{totalObjectives} objective selesai
                 </p>
               </CardContent>
             </Card>
 
             <Card className="border-accent/20">
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium">XP Progress</CardTitle>
+                <CardTitle className="text-sm font-medium">Progress XP</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="text-3xl font-bold text-accent mb-2">
                   {earnedXP}/{totalXP}
                 </div>
                 <Progress value={(earnedXP / totalXP) * 100} className="h-2 mb-2" />
-                <p className="text-sm text-muted-foreground">Experience points earned</p>
+                <p className="text-sm text-muted-foreground">Poin pengalaman yang diperoleh</p>
               </CardContent>
             </Card>
 
             <Card className="border-chart-4/20">
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium">Reward</CardTitle>
+                <CardTitle className="text-sm font-medium">Hadiah</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="text-3xl font-bold text-chart-4 mb-2">+{mockActiveQuest.xpReward}</div>
-                <p className="text-sm text-muted-foreground">XP upon completion</p>
+                <p className="text-sm text-muted-foreground">XP setelah penyelesaian</p>
                 {allObjectivesComplete && (
                   <Button onClick={handleCompleteQuest} disabled={isSubmitting} className="w-full mt-3 animate-glow">
-                    {isSubmitting ? "Completing..." : "Complete Quest!"}
+                    {isSubmitting ? "Menyelesaikan..." : "Selesaikan Quest!"}
                   </Button>
                 )}
               </CardContent>
@@ -177,34 +177,33 @@ export default function QuestWorkspacePage() {
           </div>
         </div>
 
-        {/* Quest Workspace */}
+        {/* Workspace Quest */}
         <div className="grid lg:grid-cols-3 gap-8">
-          {/* Main Content */}
+          {/* Konten Utama */}
           <div className="lg:col-span-2 space-y-6">
             <Tabs defaultValue="objectives" className="space-y-6">
               <TabsList className="grid w-full grid-cols-3">
                 <TabsTrigger value="objectives">Objectives</TabsTrigger>
-                <TabsTrigger value="activities">Activities</TabsTrigger>
-                <TabsTrigger value="resources">Resources</TabsTrigger>
+                <TabsTrigger value="activities">Aktivitas</TabsTrigger>
+                <TabsTrigger value="resources">Sumber Daya</TabsTrigger>
               </TabsList>
 
               {/* Objectives */}
               <TabsContent value="objectives">
                 <Card>
                   <CardHeader>
-                    <CardTitle>Quest Objectives</CardTitle>
-                    <CardDescription>Track your progress through each objective</CardDescription>
+                    <CardTitle>Objective Quest</CardTitle>
+                    <CardDescription>Lacak progress Anda melalui setiap objective</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-4">
                       {mockActiveQuest.objectives.map((objective) => (
                         <div
                           key={objective.id}
-                          className={`flex items-start space-x-4 p-4 rounded-lg border transition-all ${
-                            objective.completed
+                          className={`flex items-start space-x-4 p-4 rounded-lg border transition-all ${objective.completed
                               ? "bg-green-500/10 border-green-500/20"
                               : "bg-card border-border hover:border-primary/40"
-                          }`}
+                            }`}
                         >
                           <Checkbox
                             checked={objective.completed}
@@ -222,7 +221,7 @@ export default function QuestWorkspacePage() {
                               </Badge>
                               {objective.completed && (
                                 <Badge variant="outline" className="text-xs bg-green-500/10 text-green-400">
-                                  Completed ✓
+                                  Selesai ✓
                                 </Badge>
                               )}
                             </div>
@@ -246,7 +245,7 @@ export default function QuestWorkspacePage() {
                         <div className="flex items-center justify-between">
                           <CardTitle className="text-lg">{activity.title}</CardTitle>
                           <Badge variant={activity.completed ? "default" : "outline"}>
-                            {activity.completed ? "Completed" : "In Progress"}
+                            {activity.completed ? "Selesai" : "Sedang Berjalan"}
                           </Badge>
                         </div>
                         <CardDescription>{activity.description}</CardDescription>
@@ -254,30 +253,30 @@ export default function QuestWorkspacePage() {
                       <CardContent>
                         {activity.type === "coding" && (
                           <div className="space-y-4">
-                            <Label htmlFor="code-input">Your Code:</Label>
+                            <Label htmlFor="code-input">Kode Anda:</Label>
                             <Textarea
                               id="code-input"
-                              placeholder="Paste your HTML/CSS code here..."
+                              placeholder="Tempel kode HTML/CSS Anda di sini..."
                               className="font-mono text-sm"
                               rows={8}
                             />
                             <Button variant="outline" className="bg-transparent">
-                              Submit Code
+                              Kirim Kode
                             </Button>
                           </div>
                         )}
                         {activity.type === "design" && (
                           <div className="space-y-4">
-                            <Label htmlFor="design-url">Design URL or Screenshot:</Label>
-                            <Input id="design-url" placeholder="https://your-website.com or upload screenshot" />
+                            <Label htmlFor="design-url">URL Desain atau Screenshot:</Label>
+                            <Input id="design-url" placeholder="https://website-anda.com atau unggah screenshot" />
                             <Button variant="outline" className="bg-transparent">
-                              Submit Design
+                              Kirim Desain
                             </Button>
                           </div>
                         )}
                         {activity.completed && (
                           <div className="mt-4 p-3 bg-green-500/10 rounded-lg">
-                            <p className="text-sm text-green-400">✓ Activity completed successfully!</p>
+                            <p className="text-sm text-green-400">✓ Aktivitas berhasil diselesaikan!</p>
                           </div>
                         )}
                       </CardContent>
@@ -290,27 +289,27 @@ export default function QuestWorkspacePage() {
               <TabsContent value="resources">
                 <Card>
                   <CardHeader>
-                    <CardTitle>Learning Resources</CardTitle>
-                    <CardDescription>Helpful materials for this quest</CardDescription>
+                    <CardTitle>Sumber Daya Pembelajaran</CardTitle>
+                    <CardDescription>Materi yang membantu untuk quest ini</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-4">
                       <div className="flex items-center justify-between p-4 border rounded-lg">
                         <div>
-                          <h4 className="font-medium">Portfolio Examples</h4>
-                          <p className="text-sm text-muted-foreground">Inspiration and best practices</p>
+                          <h4 className="font-medium">Contoh Portfolio</h4>
+                          <p className="text-sm text-muted-foreground">Inspirasi dan praktik terbaik</p>
                         </div>
                         <Button variant="outline" size="sm" className="bg-transparent">
-                          Open ↗
+                          Buka ↗
                         </Button>
                       </div>
                       <div className="flex items-center justify-between p-4 border rounded-lg">
                         <div>
-                          <h4 className="font-medium">Responsive Design Guide</h4>
-                          <p className="text-sm text-muted-foreground">MDN documentation</p>
+                          <h4 className="font-medium">Panduan Desain Responsif</h4>
+                          <p className="text-sm text-muted-foreground">Dokumentasi MDN</p>
                         </div>
                         <Button variant="outline" size="sm" className="bg-transparent">
-                          Open ↗
+                          Buka ↗
                         </Button>
                       </div>
                     </div>
@@ -322,43 +321,43 @@ export default function QuestWorkspacePage() {
 
           {/* Sidebar */}
           <div className="space-y-6">
-            {/* Progress Tracker */}
+            {/* Pelacak Progress */}
             <ProgressTracker objectives={mockActiveQuest.objectives} currentProgress={mockActiveQuest.progress} />
 
-            {/* Notes */}
+            {/* Catatan */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Quest Notes</CardTitle>
-                <CardDescription>Keep track of your thoughts and progress</CardDescription>
+                <CardTitle className="text-lg">Catatan Quest</CardTitle>
+                <CardDescription>Lacak pemikiran dan progress Anda</CardDescription>
               </CardHeader>
               <CardContent>
                 <Textarea
-                  placeholder="Write your notes, ideas, or questions here..."
+                  placeholder="Tulis catatan, ide, atau pertanyaan Anda di sini..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   rows={6}
                 />
                 <Button variant="outline" size="sm" className="mt-3 bg-transparent">
-                  Save Notes
+                  Simpan Catatan
                 </Button>
               </CardContent>
             </Card>
 
-            {/* Quick Actions */}
+            {/* Aksi Cepat */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Quick Actions</CardTitle>
+                <CardTitle className="text-lg">Aksi Cepat</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 <Button variant="outline" className="w-full bg-transparent">
-                  Ask for Help
+                  Minta Bantuan
                 </Button>
                 <Button variant="outline" className="w-full bg-transparent">
-                  Share Progress
+                  Bagikan Progress
                 </Button>
                 <Link href="/roadmap">
                   <Button variant="outline" className="w-full bg-transparent">
-                    View Roadmap
+                    Lihat Roadmap
                   </Button>
                 </Link>
               </CardContent>

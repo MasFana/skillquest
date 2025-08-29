@@ -10,7 +10,7 @@ import Link from "next/link"
 import { QuestCard } from "@/components/roadmap/quest-card"
 import { RoadmapPath } from "@/components/roadmap/roadmap-path"
 
-// Mock user data - will be replaced with API calls
+// Data pengguna contoh - akan diganti dengan panggilan API
 const mockUser = {
   id: "user_1",
   name: "Alex",
@@ -21,73 +21,73 @@ const mockUser = {
     id: "role_1",
     name: "frontend_developer",
     title: "Frontend Developer",
-    description: "Craft beautiful, interactive user experiences using modern web technologies.",
+    description: "Ciptakan pengalaman pengguna yang indah dan interaktif menggunakan teknologi web modern.",
     icon: "🎨",
     color: "#3B82F6",
   },
 }
 
-// Mock quests data - will be replaced with API calls
+// Data quest contoh - akan diganti dengan panggilan API
 const mockQuests = [
   {
     id: "quest_1",
-    title: "Master HTML & CSS Fundamentals",
+    title: "Kuasi Dasar HTML & CSS",
     description:
-      "Learn the building blocks of web development. Master semantic HTML and modern CSS including Flexbox and Grid.",
+      "Pelajari blok bangunan pengembangan web. Kuasai HTML semantik dan CSS modern termasuk Flexbox dan Grid.",
     type: "learning",
     difficulty: "beginner",
     xpReward: 100,
-    timeEstimate: "1-2 weeks",
+    timeEstimate: "1-2 minggu",
     status: "completed",
     progress: 100,
     order: 1,
     prerequisites: [],
     resources: [
-      { title: "MDN HTML Guide", url: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
-      { title: "CSS Flexbox Guide", url: "https://css-tricks.com/snippets/css/a-guide-to-flexbox/" },
+      { title: "Panduan MDN HTML", url: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
+      { title: "Panduan CSS Flexbox", url: "https://css-tricks.com/snippets/css/a-guide-to-flexbox/" },
     ],
   },
   {
     id: "quest_2",
-    title: "Build Your First Interactive Website",
-    description: "Create a responsive portfolio website using HTML, CSS, and vanilla JavaScript.",
+    title: "Bangun Website Interaktif Pertama Anda",
+    description: "Buat website portfolio responsif menggunakan HTML, CSS, dan vanilla JavaScript.",
     type: "project",
     difficulty: "beginner",
     xpReward: 150,
-    timeEstimate: "2-3 weeks",
+    timeEstimate: "2-3 minggu",
     status: "in_progress",
     progress: 65,
     order: 2,
     prerequisites: ["quest_1"],
     resources: [
-      { title: "Portfolio Examples", url: "https://www.freecodecamp.org/news/how-to-build-a-portfolio-website/" },
+      { title: "Contoh Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-portfolio-website/" },
     ],
   },
   {
     id: "quest_3",
-    title: "Learn React Fundamentals",
-    description: "Dive into React and learn components, state, props, and hooks to build dynamic user interfaces.",
+    title: "Pelajari Dasar-dasar React",
+    description: "Menyelami React dan pelajari komponen, state, props, dan hooks untuk membangun antarmuka pengguna yang dinamis.",
     type: "learning",
     difficulty: "intermediate",
     xpReward: 200,
-    timeEstimate: "3-4 weeks",
+    timeEstimate: "3-4 minggu",
     status: "not_started",
     progress: 0,
     order: 3,
     prerequisites: ["quest_1", "quest_2"],
     resources: [
-      { title: "React Documentation", url: "https://react.dev/learn" },
-      { title: "React Beginner Guide", url: "https://www.freecodecamp.org/news/react-beginner-handbook/" },
+      { title: "Dokumentasi React", url: "https://react.dev/learn" },
+      { title: "Panduan React untuk Pemula", url: "https://www.freecodecamp.org/news/react-beginner-handbook/" },
     ],
   },
   {
     id: "quest_4",
-    title: "Build a React Todo App",
-    description: "Create a fully functional todo application with React, including state management and local storage.",
+    title: "Bangun Aplikasi Todo React",
+    description: "Buat aplikasi todo yang berfungsi penuh dengan React, termasuk manajemen state dan penyimpanan lokal.",
     type: "project",
     difficulty: "intermediate",
     xpReward: 250,
-    timeEstimate: "2-3 weeks",
+    timeEstimate: "2-3 minggu",
     status: "locked",
     progress: 0,
     order: 4,
@@ -96,12 +96,12 @@ const mockQuests = [
   },
   {
     id: "quest_5",
-    title: "Master Advanced React Patterns",
-    description: "Learn advanced React concepts like Context API, custom hooks, and performance optimization.",
+    title: "Kuasi Pola React Tingkat Lanjut",
+    description: "Pelajari konsep React tingkat lanjut seperti Context API, custom hooks, dan optimasi performa.",
     type: "learning",
     difficulty: "advanced",
     xpReward: 300,
-    timeEstimate: "4-5 weeks",
+    timeEstimate: "4-5 minggu",
     status: "locked",
     progress: 0,
     order: 5,
@@ -137,7 +137,7 @@ export default function RoadmapPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Navigation */}
+      {/* Navigasi */}
       <nav className="border-b border-border bg-card/50 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center space-x-2">
@@ -168,7 +168,7 @@ export default function RoadmapPage() {
             </div>
           </div>
 
-          {/* Progress Overview */}
+          {/* Ringkasan Kemajuan */}
           <Card className="border-primary/20">
             <CardHeader>
               <CardTitle className="flex items-center justify-between">
@@ -210,14 +210,14 @@ export default function RoadmapPage() {
           </Card>
         </div>
 
-        {/* Roadmap Content */}
+        {/* Konten Roadmap */}
         <Tabs defaultValue="path" className="space-y-6">
           <TabsList className="grid w-full grid-cols-2 max-w-md">
             <TabsTrigger value="path">Jalur Pembelajaran</TabsTrigger>
             <TabsTrigger value="quests">Semua Quest</TabsTrigger>
           </TabsList>
 
-          {/* Visual Learning Path */}
+          {/* Jalur Pembelajaran Visual */}
           <TabsContent value="path" className="space-y-6">
             <Card>
               <CardHeader>
@@ -230,9 +230,9 @@ export default function RoadmapPage() {
             </Card>
           </TabsContent>
 
-          {/* Quest List */}
+          {/* Daftar Quest */}
           <TabsContent value="quests" className="space-y-6">
-            {/* Difficulty Filter */}
+            {/* Filter Tingkat Kesulitan */}
             <div className="flex items-center space-x-4">
               <span className="text-sm font-medium">Filter berdasarkan tingkat kesulitan:</span>
               <div className="flex space-x-2">
@@ -277,7 +277,7 @@ export default function RoadmapPage() {
               </div>
             </div>
 
-            {/* Quest Cards */}
+            {/* Kartu Quest */}
             <div className="grid gap-6">
               {filteredQuests.map((quest) => (
                 <QuestCard key={quest.id} quest={quest} />

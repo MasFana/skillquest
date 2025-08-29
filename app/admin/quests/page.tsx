@@ -5,13 +5,13 @@ import { Input } from "@/components/ui/input"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Link from "next/link"
 
-// Mock quests data
+// Data quest contoh
 const mockQuests = [
   {
     id: "quest_1",
-    title: "Master HTML & CSS Fundamentals",
+    title: "Kuasi Dasar HTML & CSS",
     description:
-      "Learn the building blocks of web development. Master semantic HTML and modern CSS including Flexbox and Grid.",
+      "Pelajari blok bangunan pengembangan web. Kuasai HTML semantik dan CSS modern termasuk Flexbox dan Grid.",
     type: "learning",
     difficulty: "beginner",
     xpReward: 100,
@@ -24,8 +24,8 @@ const mockQuests = [
   },
   {
     id: "quest_2",
-    title: "Build Your First Interactive Website",
-    description: "Create a responsive portfolio website using HTML, CSS, and vanilla JavaScript.",
+    title: "Bangun Website Interaktif Pertama Anda",
+    description: "Buat website portfolio responsif menggunakan HTML, CSS, dan vanilla JavaScript.",
     type: "project",
     difficulty: "beginner",
     xpReward: 150,
@@ -38,8 +38,8 @@ const mockQuests = [
   },
   {
     id: "quest_3",
-    title: "Learn React Fundamentals",
-    description: "Dive into React and learn components, state, props, and hooks to build dynamic user interfaces.",
+    title: "Pelajari Dasar-dasar React",
+    description: "Menyelami React dan pelajari komponen, state, props, dan hooks untuk membangun antarmuka pengguna yang dinamis.",
     type: "learning",
     difficulty: "intermediate",
     xpReward: 200,
@@ -52,8 +52,8 @@ const mockQuests = [
   },
   {
     id: "quest_4",
-    title: "Advanced JavaScript Patterns",
-    description: "Master advanced JavaScript concepts and design patterns for professional development.",
+    title: "Pola JavaScript Tingkat Lanjut",
+    description: "Kuasi konsep JavaScript lanjutan dan pola desain untuk pengembangan profesional.",
     type: "learning",
     difficulty: "advanced",
     xpReward: 300,
@@ -177,7 +177,7 @@ export default function AdminQuestsPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Navigation */}
+      {/* Navigasi */}
       <nav className="border-b border-border bg-card/50 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center space-x-4">
@@ -207,7 +207,7 @@ export default function AdminQuestsPage() {
           <p className="text-muted-foreground text-lg">Buat, edit, dan kelola semua quest pembelajaran</p>
         </div>
 
-        {/* Stats */}
+        {/* Statistik */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           <Card>
             <CardContent className="pt-6 text-center">
@@ -237,7 +237,7 @@ export default function AdminQuestsPage() {
           </Card>
         </div>
 
-        {/* Search and Filters */}
+        {/* Pencarian dan Filter */}
         <Card className="mb-6">
           <CardContent className="pt-6">
             <div className="flex flex-col md:flex-row gap-4">
@@ -257,7 +257,7 @@ export default function AdminQuestsPage() {
           </CardContent>
         </Card>
 
-        {/* Quests List */}
+        {/* Daftar Quest */}
         <Tabs defaultValue="all" className="space-y-6">
           <TabsList>
             <TabsTrigger value="all">Semua Quest</TabsTrigger>

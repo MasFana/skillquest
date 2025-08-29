@@ -20,25 +20,25 @@ const mockRecentActivity = [
   {
     id: "1",
     type: "user_registered",
-    message: "Alex Petualang mendaftar sebagai Frontend Developer",
+    message: "Fana si Petani mendaftar sebagai Frontend Developer",
     timestamp: "2024-01-30T10:30:00Z",
   },
   {
     id: "2",
     type: "quest_completed",
-    message: "Sarah Developer menyelesaikan 'Master React Fundamentals'",
+    message: "Prof Stanis menyelesaikan 'Master React Fundamentals'",
     timestamp: "2024-01-30T09:15:00Z",
   },
   {
     id: "3",
     type: "badge_earned",
-    message: "Mike Coder mendapatkan badge 'Konsisten'",
+    message: "Skylumie Horeg mendapatkan badge 'Konsisten'",
     timestamp: "2024-01-30T08:45:00Z",
   },
   {
     id: "4",
     type: "level_up",
-    message: "Lisa Designer naik ke Level 6",
+    message: "Ouji Jawara naik ke Level 6",
     timestamp: "2024-01-29T16:20:00Z",
   },
 ]
@@ -124,7 +124,7 @@ export default function AdminDashboard() {
             </CardContent>
           </Card>
 
-          <Card className="border-chart-4/20">
+          <Card className="border-chart-2/20">
             <CardHeader className="pb-3">
               <CardTitle className="text-sm font-medium">Total Quest</CardTitle>
             </CardHeader>
@@ -156,32 +156,43 @@ export default function AdminDashboard() {
               <CardTitle>Aksi Cepat</CardTitle>
               <CardDescription>Kelola komponen utama platform</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 h-full">
               <div className="grid grid-cols-2 gap-4">
-                <Link href="/admin/users">
-                  <Button variant="outline" className="w-full h-20 flex flex-col bg-transparent">
-                    <span className="text-2xl mb-1">👥</span>
-                    <span className="text-sm">Kelola Pengguna</span>
-                  </Button>
-                </Link>
-                <Link href="/admin/quests">
-                  <Button variant="outline" className="w-full h-20 flex flex-col bg-transparent">
-                    <span className="text-2xl mb-1">⚔️</span>
-                    <span className="text-sm">Kelola Quest</span>
-                  </Button>
-                </Link>
-                <Link href="/admin/questions">
-                  <Button variant="outline" className="w-full h-20 flex flex-col bg-transparent">
-                    <span className="text-2xl mb-1">❓</span>
-                    <span className="text-sm">Kelola Pertanyaan</span>
-                  </Button>
-                </Link>
-                <Link href="/admin/badges">
-                  <Button variant="outline" className="w-full h-20 flex flex-col bg-transparent">
-                    <span className="text-2xl mb-1">🏆</span>
-                    <span className="text-sm">Kelola Badge</span>
-                  </Button>
-                </Link>
+                <Card className="border-chart-2/20 hover:border-chart-2/40 transition-colors cursor-pointer">
+                  <CardHeader className="pb-3">
+                    <div className="w-12 h-12 bg-chart-4/20 rounded-lg flex items-center justify-center mb-4">
+                      <span className="text-2xl">👥</span>
+                    </div>
+                    <CardTitle className="text-base">Kelola Pengguna</CardTitle>
+                  </CardHeader>
+                </Card>
+
+                <Card className="border-chart-2/20 hover:border-chart-2/40 transition-colors cursor-pointer">
+                  <CardHeader className="pb-3">
+                    <div className="w-12 h-12 bg-chart-4/20 rounded-lg flex items-center justify-center mb-4">
+                      <span className="text-2xl">⚔️</span>
+                    </div>
+                    <CardTitle className="text-base">Kelola Quest</CardTitle>
+                  </CardHeader>
+                </Card>
+
+                <Card className="border-chart-2/20 hover:border-chart-2/40 transition-colors cursor-pointer">
+                  <CardHeader className="pb-3">
+                    <div className="w-12 h-12 bg-chart-4/20 rounded-lg flex items-center justify-center mb-4">
+                      <span className="text-2xl">❓</span>
+                    </div>
+                    <CardTitle className="text-base">Kelola Pertanyaan</CardTitle>
+                  </CardHeader>
+                </Card>
+
+                <Card className="border-chart-2/20 hover:border-chart-2/40 transition-colors cursor-pointer">
+                  <CardHeader className="pb-3">
+                    <div className="w-12 h-12 bg-chart-4/20 rounded-lg flex items-center justify-center mb-4">
+                      <span className="text-2xl">🏆</span>
+                    </div>
+                    <CardTitle className="text-base">Kelola Badge</CardTitle>
+                  </CardHeader>
+                </Card>
               </div>
             </CardContent>
           </Card>

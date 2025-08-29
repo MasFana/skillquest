@@ -9,41 +9,41 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Link from "next/link"
 import { useParams } from "next/navigation"
 
-// Mock quest data - will be replaced with API call
+// Data quest contoh - akan diganti dengan panggilan API
 const mockQuest = {
   id: "quest_2",
-  title: "Build Your First Interactive Website",
-  description: "Create a responsive portfolio website using HTML, CSS, and vanilla JavaScript.",
+  title: "Bangun Website Interaktif Pertama Anda",
+  description: "Buat website portfolio responsif menggunakan HTML, CSS, dan vanilla JavaScript.",
   type: "project",
   difficulty: "beginner",
   xpReward: 150,
-  timeEstimate: "2-3 weeks",
+  timeEstimate: "2-3 minggu",
   status: "in_progress",
   progress: 65,
   order: 2,
   prerequisites: ["quest_1"],
   resources: [
-    { title: "Portfolio Examples", url: "https://www.freecodecamp.org/news/how-to-build-a-portfolio-website/" },
+    { title: "Contoh Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-portfolio-website/" },
     {
-      title: "Responsive Design Guide",
+      title: "Panduan Desain Responsif",
       url: "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design",
     },
   ],
   objectives: [
-    { id: 1, text: "Set up project structure with HTML, CSS, and JS files", completed: true },
-    { id: 2, text: "Create responsive navigation menu", completed: true },
-    { id: 3, text: "Build hero section with personal introduction", completed: true },
-    { id: 4, text: "Add projects showcase section", completed: false },
-    { id: 5, text: "Implement contact form with validation", completed: false },
-    { id: 6, text: "Add smooth scrolling and animations", completed: false },
-    { id: 7, text: "Test responsiveness across devices", completed: false },
-    { id: 8, text: "Deploy to GitHub Pages or Netlify", completed: false },
+    { id: 1, text: "Siapkan struktur proyek dengan file HTML, CSS, dan JS", completed: true },
+    { id: 2, text: "Buat menu navigasi responsif", completed: true },
+    { id: 3, text: "Bangun bagian hero dengan perkenalan pribadi", completed: true },
+    { id: 4, text: "Tambahkan bagian showcase proyek", completed: false },
+    { id: 5, text: "Implementasikan formulir kontak dengan validasi", completed: false },
+    { id: 6, text: "Tambahkan smooth scrolling dan animasi", completed: false },
+    { id: 7, text: "Uji responsivitas di berbagai perangkat", completed: false },
+    { id: 8, text: "Deploy ke GitHub Pages atau Netlify", completed: false },
   ],
   tips: [
-    "Start with a mobile-first approach for better responsiveness",
-    "Use semantic HTML elements for better accessibility",
-    "Keep your design simple and focus on functionality first",
-    "Test your website on different screen sizes regularly",
+    "Mulai dengan pendekatan mobile-first untuk responsivitas yang lebih baik",
+    "Gunakan elemen HTML semantik untuk aksesibilitas yang lebih baik",
+    "Jaga desain tetap sederhana dan fokus pada fungsionalitas terlebih dahulu",
+    "Uji website Anda pada berbagai ukuran layar secara teratur",
   ],
 }
 
@@ -56,11 +56,13 @@ export default function QuestDetailPage() {
   const objectiveProgress = (completedObjectives / totalObjectives) * 100
 
   const handleStartQuest = () => {
+    console.log("Memulai quest:", mockQuest.title)
     setIsStarting(true)
-    // TODO: Update quest status in database
+    // TODO: Perbarui status quest di database
     setTimeout(() => {
       setIsStarting(false)
-      // Redirect to quest workspace or continue current progress
+      // Redirect ke workspace quest atau lanjutkan progress saat ini
+      window.location.href = `/quests/workspace`
     }, 1000)
   }
 
@@ -94,7 +96,7 @@ export default function QuestDetailPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Navigation */}
+      {/* Navigasi */}
       <nav className="border-b border-border bg-card/50 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center space-x-2">
@@ -106,7 +108,7 @@ export default function QuestDetailPage() {
           <div className="flex items-center space-x-4">
             <Link href="/roadmap">
               <Button variant="outline" size="sm">
-                Back to Roadmap
+                Kembali ke Roadmap
               </Button>
             </Link>
           </div>
@@ -114,7 +116,7 @@ export default function QuestDetailPage() {
       </nav>
 
       <div className="container mx-auto px-4 py-8 max-w-4xl">
-        {/* Quest Header */}
+        {/* Header Quest */}
         <div className="mb-8">
           <div className="flex items-start justify-between mb-4">
             <div>
@@ -124,13 +126,13 @@ export default function QuestDetailPage() {
             <div className="text-6xl">🛠️</div>
           </div>
 
-          {/* Quest Meta */}
+          {/* Meta Quest */}
           <div className="flex flex-wrap items-center gap-4 mb-6">
             <Badge className={getStatusColor(mockQuest.status)} variant="outline">
-              {mockQuest.status.replace("_", " ").toUpperCase()}
+              {mockQuest.status === "completed" ? "SELESAI" : mockQuest.status === "in_progress" ? "SEDANG BERJALAN" : "BELUM DIMULAI"}
             </Badge>
             <Badge className={getDifficultyColor(mockQuest.difficulty)} variant="outline">
-              {mockQuest.difficulty.toUpperCase()}
+              {mockQuest.difficulty === "beginner" ? "PEMULA" : mockQuest.difficulty === "intermediate" ? "MENENGAH" : "LANJUTAN"}
             </Badge>
             <Badge variant="secondary">+{mockQuest.xpReward} XP</Badge>
             <Badge variant="outline">{mockQuest.timeEstimate}</Badge>
@@ -140,17 +142,17 @@ export default function QuestDetailPage() {
           {mockQuest.status === "in_progress" && (
             <Card className="border-primary/20">
               <CardHeader>
-                <CardTitle className="text-lg">Quest Progress</CardTitle>
+                <CardTitle className="text-lg">Progress Quest</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   <div className="flex justify-between text-sm">
-                    <span>Overall Progress</span>
+                    <span>Progress Keseluruhan</span>
                     <span>{mockQuest.progress}%</span>
                   </div>
                   <Progress value={mockQuest.progress} className="h-3" />
                   <div className="flex justify-between text-sm">
-                    <span>Objectives Completed</span>
+                    <span>Objective Diselesaikan</span>
                     <span>
                       {completedObjectives}/{totalObjectives}
                     </span>
@@ -162,11 +164,11 @@ export default function QuestDetailPage() {
           )}
         </div>
 
-        {/* Quest Content */}
+        {/* Konten Quest */}
         <Tabs defaultValue="objectives" className="space-y-6">
           <TabsList className="grid w-full grid-cols-3 max-w-md">
             <TabsTrigger value="objectives">Objectives</TabsTrigger>
-            <TabsTrigger value="resources">Resources</TabsTrigger>
+            <TabsTrigger value="resources">Sumber Daya</TabsTrigger>
             <TabsTrigger value="tips">Tips</TabsTrigger>
           </TabsList>
 
@@ -174,22 +176,20 @@ export default function QuestDetailPage() {
           <TabsContent value="objectives">
             <Card>
               <CardHeader>
-                <CardTitle>Quest Objectives</CardTitle>
-                <CardDescription>Complete these tasks to finish the quest</CardDescription>
+                <CardTitle>Objective Quest</CardTitle>
+                <CardDescription>Selesaikan tugas-tugas ini untuk menyelesaikan quest</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   {mockQuest.objectives.map((objective) => (
                     <div
                       key={objective.id}
-                      className={`flex items-center space-x-3 p-3 rounded-lg border ${
-                        objective.completed ? "bg-green-500/10 border-green-500/20" : "bg-card border-border"
-                      }`}
+                      className={`flex items-center space-x-3 p-3 rounded-lg border ${objective.completed ? "bg-green-500/10 border-green-500/20" : "bg-card border-border"
+                        }`}
                     >
                       <div
-                        className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
-                          objective.completed ? "bg-green-500 border-green-500 text-white" : "border-muted-foreground"
-                        }`}
+                        className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${objective.completed ? "bg-green-500 border-green-500 text-white" : "border-muted-foreground"
+                          }`}
                       >
                         {objective.completed && "✓"}
                       </div>
@@ -207,8 +207,8 @@ export default function QuestDetailPage() {
           <TabsContent value="resources">
             <Card>
               <CardHeader>
-                <CardTitle>Learning Resources</CardTitle>
-                <CardDescription>Helpful links and materials for this quest</CardDescription>
+                <CardTitle>Sumber Daya Pembelajaran</CardTitle>
+                <CardDescription>Link dan materi yang membantu untuk quest ini</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
@@ -220,7 +220,7 @@ export default function QuestDetailPage() {
                       </div>
                       <a href={resource.url} target="_blank" rel="noopener noreferrer">
                         <Button variant="outline" size="sm" className="bg-transparent">
-                          Open ↗
+                          Buka ↗
                         </Button>
                       </a>
                     </div>
@@ -234,8 +234,8 @@ export default function QuestDetailPage() {
           <TabsContent value="tips">
             <Card>
               <CardHeader>
-                <CardTitle>Pro Tips</CardTitle>
-                <CardDescription>Expert advice to help you succeed</CardDescription>
+                <CardTitle>Tips Ahli</CardTitle>
+                <CardDescription>Saran ahli untuk membantu Anda sukses</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
@@ -253,22 +253,22 @@ export default function QuestDetailPage() {
           </TabsContent>
         </Tabs>
 
-        {/* Action Buttons */}
+        {/* Tombol Aksi */}
         <div className="flex space-x-4 mt-8">
           {mockQuest.status === "not_started" && (
             <Button onClick={handleStartQuest} disabled={isStarting} className="animate-glow">
-              {isStarting ? "Starting Quest..." : "Start Quest"}
+              {isStarting ? "Memulai Quest..." : "Mulai Quest"}
             </Button>
           )}
-          {mockQuest.status === "in_progress" && <Button className="animate-glow">Continue Quest</Button>}
+          {mockQuest.status === "in_progress" && <Button onClick={handleStartQuest} className="animate-glow">Lanjutkan Quest</Button>}
           {mockQuest.status === "completed" && (
             <Button variant="outline" className="bg-transparent">
-              Review Quest
+              Tinjau Quest
             </Button>
           )}
           <Link href="/roadmap">
             <Button variant="outline" className="bg-transparent">
-              Back to Roadmap
+              Kembali ke Roadmap
             </Button>
           </Link>
         </div>

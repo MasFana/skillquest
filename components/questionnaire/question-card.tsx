@@ -58,7 +58,7 @@ export function QuestionCard({ question, response, onResponse }: QuestionCardPro
           <span className="text-sm text-muted-foreground">Question {question.order}</span>
         </div>
         <CardTitle className="text-2xl text-balance">{question.text}</CardTitle>
-        <CardDescription>Choose the option that best represents your preference or experience</CardDescription>
+        <CardDescription>Pilih opsi yang paling sesuai dengan preferensi atau pengalaman Anda</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         {question.type === "scale" && (

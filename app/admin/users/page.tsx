@@ -9,7 +9,7 @@ import Link from "next/link"
 const mockUsers = [
   {
     id: "user_1",
-    name: "Alex Petualang",
+    name: "Fana si Petani",
     email: "alex@example.com",
     role: "Frontend Developer",
     level: 5,
@@ -22,7 +22,7 @@ const mockUsers = [
   },
   {
     id: "user_2",
-    name: "Sarah Developer",
+    name: "Prof Stanis",
     email: "sarah@example.com",
     role: "Full-Stack Developer",
     level: 8,
@@ -35,7 +35,7 @@ const mockUsers = [
   },
   {
     id: "user_3",
-    name: "Mike Coder",
+    name: "Skylumie Horeg",
     email: "mike@example.com",
     role: "Backend Developer",
     level: 7,
@@ -48,7 +48,7 @@ const mockUsers = [
   },
   {
     id: "user_4",
-    name: "Lisa Designer",
+    name: "Ouji Jawara",
     email: "lisa@example.com",
     role: "UI/UX Designer",
     level: 6,

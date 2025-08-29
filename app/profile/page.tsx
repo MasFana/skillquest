@@ -10,7 +10,7 @@ import { StreakTracker } from "@/components/gamification/streak-tracker"
 // Mock user data
 const mockUser = {
   id: "user_1",
-  name: "Alex Petualang",
+  name: "Fana si Petani",
   email: "alex@example.com",
   level: 5,
   xp: 1250,

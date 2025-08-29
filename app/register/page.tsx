@@ -120,16 +120,17 @@ export default function RegisterPage() {
                 />
               </div>
 
-              <div className="flex items-center space-x-2">
+              <div className="inline-flex gap-4">
                 <Checkbox
                   id="terms"
+                  className="h-4 w-4 ring-1 focus:ring-2 focus:ring-primary"
                   checked={formData.agreeToTerms}
                   onCheckedChange={(checked) => handleInputChange("agreeToTerms", checked as boolean)}
                 />
                 <Label htmlFor="terms" className="text-sm">
                   Saya setuju dengan{" "}
                   <Link href="/terms" className="text-primary hover:underline">
-                    Syarat Layanan
+                    Syarat
                   </Link>{" "}
                   dan{" "}
                   <Link href="/privacy" className="text-primary hover:underline">
