@@ -1,0 +1,171 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Gamification fields
+  xp        Int      @default(0)
+  level     Int      @default(1)
+  
+  // Career fields
+  roleId    String?
+  role      Role?    @relation(fields: [roleId], references: [id])
+  
+  // Relations
+  responses UserResponse[]
+  progress  UserProgress[]
+  badges    UserBadge[]
+  
+  @@map("users")
+}
+
+model Question {
+  id          String   @id @default(cuid())
+  text        String
+  type        String   // 'multiple_choice', 'scale', 'text'
+  options     Json?    // For multiple choice questions
+  category    String   // 'interests', 'skills', 'values', 'personality'
+  weight      Float    @default(1.0)
+  order       Int
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  responses   UserResponse[]
+  roleScores  RoleScore[]
+  
+  @@map("questions")
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  title       String
+  description String
+  icon        String
+  color       String
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  users       User[]
+  scores      RoleScore[]
+  quests      Quest[]
+  
+  @@map("roles")
+}
+
+model RoleScore {
+  id         String   @id @default(cuid())
+  roleId     String
+  questionId String
+  score      Float    // How much this question contributes to this role
+  createdAt  DateTime @default(now())
+  
+  role       Role     @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  
+  @@unique([roleId, questionId])
+  @@map("role_scores")
+}
+
+model UserResponse {
+  id         String   @id @default(cuid())
+  userId     String
+  questionId String
+  answer     Json     // Flexible storage for different answer types
+  createdAt  DateTime @default(now())
+  
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, questionId])
+  @@map("user_responses")
+}
+
+model Quest {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  type        String   // 'skill', 'project', 'learning', 'networking'
+  difficulty  String   // 'beginner', 'intermediate', 'advanced'
+  xpReward    Int
+  timeEstimate String // e.g., "2-4 weeks"
+  resources   Json?    // Links, materials, etc.
+  prerequisites Json?  // Required skills or previous quests
+  isActive    Boolean  @default(true)
+  order       Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  roleId      String
+  role        Role           @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  progress    UserProgress[]
+  
+  @@map("quests")
+}
+
+model UserProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  questId     String
+  status      String   @default("not_started") // 'not_started', 'in_progress', 'completed'
+  progress    Float    @default(0) // 0-100
+  startedAt   DateTime?
+  completedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quest       Quest    @relation(fields: [questId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, questId])
+  @@map("user_progress")
+}
+
+model Badge {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String
+  icon        String
+  color       String
+  criteria    Json     // Conditions for earning the badge
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  users       UserBadge[]
+  
+  @@map("badges")
+}
+
+model UserBadge {
+  id        String   @id @default(cuid())
+  userId    String
+  badgeId   String
+  earnedAt  DateTime @default(now())
+  
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badge     Badge    @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, badgeId])
+  @@map("user_badges")
+}
