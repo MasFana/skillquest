@@ -126,7 +126,7 @@ export default function QuestionnairePage() {
   const hasCurrentResponse = responses[currentQuestion?.id]
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen ">
       {/* Navigation */}
       <nav className="border-b border-border bg-card/50 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
@@ -186,13 +186,12 @@ export default function QuestionnairePage() {
             {mockQuestions.map((_, index) => (
               <div
                 key={index}
-                className={`w-3 h-3 rounded-full transition-colors ${
-                  index < currentQuestionIndex
+                className={`w-3 h-3 rounded-full transition-colors ${index < currentQuestionIndex
                     ? "bg-primary"
                     : index === currentQuestionIndex
                       ? "bg-primary/50"
                       : "bg-muted"
-                }`}
+                  }`}
               />
             ))}
           </div>

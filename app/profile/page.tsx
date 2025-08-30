@@ -92,7 +92,7 @@ export default function ProfilePage() {
   const levelProgress = (mockUser.xp / mockUser.xpToNext) * 100
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen ">
       {/* Navigation */}
       <nav className="border-b border-border bg-card/50 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">

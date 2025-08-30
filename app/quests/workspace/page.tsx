@@ -100,7 +100,7 @@ export default function QuestWorkspacePage() {
   const allObjectivesComplete = mockActiveQuest.objectives.every((obj) => obj.completed)
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen ">
       {/* Navigasi */}
       <nav className="border-b border-border bg-card/50 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
@@ -201,8 +201,8 @@ export default function QuestWorkspacePage() {
                         <div
                           key={objective.id}
                           className={`flex items-start space-x-4 p-4 rounded-lg border transition-all ${objective.completed
-                              ? "bg-green-500/10 border-green-500/20"
-                              : "bg-card border-border hover:border-primary/40"
+                            ? "bg-green-500/10 border-green-500/20"
+                            : "bg-card border-border hover:border-primary/40"
                             }`}
                         >
                           <Checkbox
